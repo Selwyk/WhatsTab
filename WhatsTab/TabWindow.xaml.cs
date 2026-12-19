@@ -4,6 +4,7 @@ using System.Windows.Automation;
 using System.Windows.Interop;
 using System.Windows.Media;
 using Microsoft.Win32;
+using WhatsTab.Panel;
 using WhatsTab.Unread;
 
 namespace WhatsTab;
@@ -12,6 +13,19 @@ namespace WhatsTab;
 public partial class TabWindow : Window
 {
     private const int TabWidth = 40, TabHeight = 120; // A 96 ppp.
+
+    /// <summary>Clic con el botón principal.</summary>
+    internal event Action? Clicked;
+
+    /// <summary>Posición en píxeles físicos.</summary>
+    internal PixelRect Bounds
+    {
+        get
+        {
+            NativeMethods.GetWindowRect(new WindowInteropHelper(this).Handle, out var rect);
+            return new PixelRect(rect.Left, rect.Top, rect.Right, rect.Bottom);
+        }
+    }
 
     public TabWindow()
     {
@@ -82,6 +96,8 @@ public partial class TabWindow : Window
         NativeMethods.SetWindowPos(new WindowInteropHelper(this).Handle, NativeMethods.HWND_TOPMOST,
             area.Right - width, area.Top + (area.Bottom - area.Top - height) / 2, width, height, NativeMethods.SWP_NOACTIVATE);
     }
+
+    private void OnClick(object sender, System.Windows.Input.MouseButtonEventArgs e) => Clicked?.Invoke();
 
     private void OnExit(object sender, RoutedEventArgs e) => Close();
 }

@@ -11,6 +11,9 @@ internal sealed class UnreadMonitor(TimeSpan interval, Func<IUnreadSource> creat
     /// <summary>Se lanza desde el hilo del monitor.</summary>
     public event Action<UnreadReading>? Changed;
 
+    /// <summary>WhatsApp ha creado una ventana nueva. Se lanza desde el hilo del monitor.</summary>
+    public event Action? WindowFound;
+
     public void Start()
     {
         _thread = new Thread(Run) { IsBackground = true, Name = "UnreadMonitor" };
@@ -23,9 +26,16 @@ internal sealed class UnreadMonitor(TimeSpan interval, Func<IUnreadSource> creat
         using var source = createSource();
         var locator = new WhatsAppLocator();
         UnreadReading? previous = null;
+        var lastWindow = IntPtr.Zero;
         do
         {
-            var reading = ReadOnce(locator, source);
+            var window = locator.FindWindow();
+            if (window != lastWindow)
+            {
+                lastWindow = window;
+                if (window != IntPtr.Zero) WindowFound?.Invoke();
+            }
+            var reading = ReadOnce(window, source);
             if (reading == previous) continue;
             previous = reading;
             Log.Write($"Estado: {reading.Status}, chats sin leer: {reading.Count?.ToString() ?? "-"}{(reading.IsCapped ? "+" : "")}");
@@ -34,9 +44,8 @@ internal sealed class UnreadMonitor(TimeSpan interval, Func<IUnreadSource> creat
         while (!_stop.Wait(interval));
     }
 
-    private static UnreadReading ReadOnce(WhatsAppLocator locator, IUnreadSource source)
+    private static UnreadReading ReadOnce(IntPtr window, IUnreadSource source)
     {
-        var window = locator.FindWindow();
         if (window == IntPtr.Zero)
         {
             return new UnreadReading(WhatsAppLocator.IsRunning() ? WhatsAppStatus.Unreadable : WhatsAppStatus.NotRunning);

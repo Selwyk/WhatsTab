@@ -1,6 +1,6 @@
 # Informe de tarea — WHATSTAB-FASE-1
 
-**Estado:** pendiente de autorización del commit. **Fase:** handoff. **Fecha:** 19-12-2026.
+**Estado:** done. **Fase:** closed. **Fecha:** 19-12-2026.
 
 ## Objetivo y resultado
 
@@ -51,6 +51,6 @@ ST-01 a ST-03: `completed`. AC-01 a AC-06: `passed`.
 
 ## Cierre
 
-CL-TEMP y CL-GENERATED: `done`. CL-WORKITEM: `not_applicable`. CL-COMMIT: `pending`.
+CL-TEMP y CL-GENERATED: `done`. CL-WORKITEM: `not_applicable`. CL-COMMIT: `done` (96b6d24, AP-02).
 
-**Aceptación del usuario:** no revisada.
+**Aceptación del usuario:** aceptada el 19-12-2026, al pedir el plan de la Fase 2.

@@ -7,6 +7,7 @@ namespace WhatsTab.Unread;
 internal static class Selectors
 {
     public static readonly string[] ProcessNames = ["WhatsApp.Root", "WhatsApp"];
+    public const string AppUserModelId = "5319275A.WhatsAppDesktop_cv1g1gvanyjgm!App";
     public const string WindowClass = "WinUIDesktopWin32WindowClass";
 
     /// <summary>AutomationId del documento web. Aparece dos veces en el árbol: vale el primero.</summary>

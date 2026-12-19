@@ -4,7 +4,8 @@
         Title="WhatsTab" Width="40" Height="120"
         WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
         Topmost="True" ShowInTaskbar="False" ShowActivated="False" WindowStartupLocation="Manual">
-    <Border x:Name="TabBorder" CornerRadius="8,0,0,8" Background="#202C33" Opacity="0.85">
+    <Border x:Name="TabBorder" CornerRadius="8,0,0,8" Background="#202C33" Opacity="0.85"
+            Cursor="Hand" MouseLeftButtonUp="OnClick">
         <Border.ContextMenu>
             <ContextMenu>
                 <MenuItem Header="Salir" Click="OnExit" />

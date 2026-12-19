@@ -1,0 +1,35 @@
+schema_version: "1.1"
+task_id: "WHATSTAB-FASE-2"
+plan_revision: 1
+summary: "Propuesta pendiente de aprobación: primero la recuperación de la ventana, después mostrar y ocultar, y por último el comportamiento automático."
+stages:
+  - id: "ST-01"
+    title: "Mover y recuperar la ventana con seguridad"
+    value: "Garantiza que WhatsApp no se pierda fuera de la pantalla antes de empezar a ocultarlo."
+    deliverables:
+      - "Cálculo de posiciones con pruebas unitarias para uno y dos monitores y varias escalas"
+      - "Registro de la posición original y recuperación al salir y al arrancar"
+    acceptance_criteria: ["AC-06"]
+    depends_on: []
+  - id: "ST-02"
+    title: "Mostrar, ocultar y abrir con un clic"
+    value: "Permite usar WhatsApp desde la pestaña."
+    deliverables:
+      - "Clic para mostrar u ocultar, apertura de WhatsApp y tamaño recordado"
+    acceptance_criteria: ["AC-01", "AC-02", "AC-07"]
+    depends_on: ["ST-01"]
+  - id: "ST-03"
+    title: "Ocultación automática"
+    value: "Da el efecto de panel sin interferir con los diálogos ni con la barra de tareas."
+    deliverables:
+      - "Seguimiento del foco con eventos de Windows fuera del proceso de WhatsApp"
+    acceptance_criteria: ["AC-03", "AC-05"]
+    depends_on: ["ST-02"]
+  - id: "ST-04"
+    title: "Verificación prolongada y README"
+    value: "Confirma que el contador sigue vivo con WhatsApp oculto y documenta el uso."
+    deliverables:
+      - "Prueba de 30 minutos oculto con mensajes reales"
+      - "README.md"
+    acceptance_criteria: ["AC-04", "AC-08"]
+    depends_on: ["ST-03"]
