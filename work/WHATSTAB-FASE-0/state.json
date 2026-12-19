@@ -1,0 +1,324 @@
+{
+  "schema_version": "1.1",
+  "task_id": "WHATSTAB-FASE-0",
+  "updated_at": "2026-12-19T15:34:17+01:00",
+  "stage": "handoff",
+  "status": "in_progress",
+  "user_acceptance": "unreviewed",
+  "delivery_plan": {
+    "path": "plan.yaml",
+    "plan_revision": 1,
+    "active_stage_id": null,
+    "stages": [
+      {
+        "id": "ST-01",
+        "status": "completed",
+        "started_at": "2026-12-19T15:20:32+01:00",
+        "completed_at": "2026-12-19T15:24:15+01:00",
+        "evidence": [
+          "T-01 y T-02"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ST-02",
+        "status": "completed",
+        "started_at": "2026-12-19T15:24:15+01:00",
+        "completed_at": "2026-12-19T15:32:56+01:00",
+        "evidence": [
+          "T-03 y T-10"
+        ],
+        "notes": "Implementado; falta observar un cambio real"
+      },
+      {
+        "id": "ST-03",
+        "status": "completed",
+        "started_at": "2026-12-19T15:24:16+01:00",
+        "completed_at": "2026-12-19T15:24:17+01:00",
+        "evidence": [
+          "T-04 y revisión de código"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ST-04",
+        "status": "completed",
+        "started_at": "2026-12-19T15:32:56+01:00",
+        "completed_at": "2026-12-19T15:32:58+01:00",
+        "evidence": [
+          "PROBE.md"
+        ],
+        "notes": ""
+      }
+    ]
+  },
+  "criterion_results": [
+    {
+      "id": "AC-01",
+      "result": "passed",
+      "evidence": "T-01",
+      "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-02",
+      "result": "passed",
+      "evidence": "T-02",
+      "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-03",
+      "result": "passed",
+      "evidence": "T-03 y T-10",
+      "notes": "Los cambios de título son simulados: el título real no cambia"
+    },
+    {
+      "id": "AC-04",
+      "result": "passed",
+      "evidence": "T-04",
+      "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-05",
+      "result": "passed",
+      "evidence": "PROBE.md",
+      "notes": "Instrucciones, plantilla y hallazgos iniciales escritos; falta la comparación real"
+    },
+    {
+      "id": "AC-06",
+      "result": "passed",
+      "evidence": "T-06 a T-09; recomendación en PROBE.md",
+      "notes": "Requiere mensajes sin leer del usuario"
+    },
+    {
+      "id": "AC-07",
+      "result": "passed",
+      "evidence": "Revisión de código: solo firmas Win32 de consulta y lectura de propiedades UIA",
+      "notes": "Pendiente de iniciar"
+    }
+  ],
+  "tests": [
+    {
+      "id": "T-01",
+      "kind": "build",
+      "procedure": "dotnet build WhatsTab.sln --no-incremental",
+      "environment": "Local, SDK .NET 10.0.405, destino net8.0-windows",
+      "result": "passed",
+      "evidence": "0 advertencias, 0 errores"
+    },
+    {
+      "id": "T-02",
+      "kind": "comparative",
+      "procedure": "Comparar find con una enumeración Win32 independiente",
+      "environment": "WhatsApp 2.2648.101.0",
+      "result": "passed",
+      "evidence": "Coinciden HWND, clase, título, PID y rectángulo"
+    },
+    {
+      "id": "T-03",
+      "kind": "runtime",
+      "procedure": "watch con 3 minutos por defecto, con WhatsApp abierto",
+      "environment": "WhatsApp 2.2648.101.0",
+      "result": "passed",
+      "evidence": "180 s, título inicial registrado, 0 cambios"
+    },
+    {
+      "id": "T-04",
+      "kind": "runtime",
+      "procedure": "dump completo y dump --max-depth 3",
+      "environment": "WhatsApp 2.2648.101.0, ventana visible",
+      "result": "passed",
+      "evidence": "1098 nodos sin errores; con límite 3, 17 nodos y profundidad máxima 3"
+    },
+    {
+      "id": "T-05",
+      "kind": "comparative",
+      "procedure": "Comparar título y UIA con los no leídos, ventana visible y minimizada",
+      "environment": "WhatsApp 2.2648.101.0",
+      "result": "passed",
+      "evidence": "Cubierta por T-06, T-07 y T-08"
+    },
+    {
+      "id": "T-06",
+      "kind": "comparative",
+      "procedure": "Volcado con un chat y un mensaje sin leer, ventana visible",
+      "environment": "WhatsApp 2.2648.101.0",
+      "result": "passed",
+      "evidence": "Título sin contador; insignia de Chats = 1, filtro = 1"
+    },
+    {
+      "id": "T-07",
+      "kind": "comparative",
+      "procedure": "Muestreo con varios mensajes en un mismo chat, ventana visible",
+      "environment": "WhatsApp 2.2648.101.0",
+      "result": "passed",
+      "evidence": "3 mensajes en 1 chat: insignia de Chats = 1, filtro = 1"
+    },
+    {
+      "id": "T-08",
+      "kind": "comparative",
+      "procedure": "Determinar si UIA se actualiza con la ventana minimizada",
+      "environment": "WhatsApp 2.2648.101.0",
+      "result": "passed",
+      "evidence": "No se actualiza: siguió en 1 chat y 4 mensajes mientras estuvo minimizada y pasó a 2 chats y 13 mensajes en la primera lectura tras restaurarla (15:28:54)"
+    },
+    {
+      "id": "T-09",
+      "kind": "comparative",
+      "procedure": "Mover la ventana fuera de pantalla sin minimizar, recibir un mensaje de un tercer chat y restaurarla",
+      "environment": "WhatsApp 2.2648.101.0",
+      "result": "passed",
+      "evidence": "Insignia de 2 a 3 fuera de pantalla; rectángulo restaurado idéntico"
+    },
+    {
+      "id": "T-10",
+      "kind": "runtime",
+      "procedure": "watch contra una ventana simulada que cambia de título dos veces",
+      "environment": "Ventana sintética local",
+      "result": "passed",
+      "evidence": "2 cambios registrados con hora"
+    }
+  ],
+  "blockers": [],
+  "pending_approval": null,
+  "modified_files": [
+    "work/WHATSTAB-FASE-0/task.yaml",
+    "work/WHATSTAB-FASE-0/plan.yaml",
+    "work/WHATSTAB-FASE-0/state.json",
+    "work/WHATSTAB-FASE-0/report.md",
+    ".gitignore",
+    "CLAUDE.md",
+    "PROBE.md",
+    "WhatsTab.sln",
+    "WhatsTab.Probe/NativeMethods.cs",
+    "WhatsTab.Probe/Program.cs",
+    "WhatsTab.Probe/TitleWatcher.cs",
+    "WhatsTab.Probe/UiaDumper.cs",
+    "WhatsTab.Probe/WhatsAppWindow.cs",
+    "WhatsTab.Probe/WhatsTab.Probe.csproj",
+    "WhatsTab/App.xaml",
+    "WhatsTab/App.xaml.cs",
+    "WhatsTab/AssemblyInfo.cs",
+    "WhatsTab/MainWindow.xaml",
+    "WhatsTab/MainWindow.xaml.cs",
+    "WhatsTab/WhatsTab.csproj",
+    "work/WHATSTAB-FASE-1/task.yaml",
+    "work/WHATSTAB-FASE-1/state.json",
+    "work/WHATSTAB-FASE-1/report.md"
+  ],
+  "approvals": [
+    {
+      "id": "AP-01",
+      "action": "Aprobar el plan e iniciar la implementación, incluidos git init y la corrección del nombre del proceso en CLAUDE.md",
+      "target": "Solución WhatsTab, WhatsTab.Probe, PROBE.md y CLAUDE.md",
+      "environment": "Repositorio local",
+      "granted_at": "2026-12-19T15:20:31+01:00",
+      "reference": "Mensaje del usuario del 19-12-2026: «Apruebo el plan»"
+    },
+    {
+      "id": "AP-02",
+      "action": "Mover temporalmente la ventana de WhatsApp fuera de pantalla con SetWindowPos y devolverla a su posición",
+      "target": "Ventana principal de WhatsApp",
+      "environment": "Equipo local del usuario",
+      "granted_at": "2026-12-19T15:30:04+01:00",
+      "reference": "Mensaje del usuario del 19-12-2026: «Sí, muévela»"
+    },
+    {
+      "id": "AP-03",
+      "action": "Commit local inicial",
+      "target": "Archivos de la Fase 0, CLAUDE.md y los dos contratos",
+      "environment": "Repositorio local, sin remoto",
+      "granted_at": "2026-12-19T15:34:15+01:00",
+      "reference": "Mensaje del usuario del 19-12-2026: «Haz el commit»"
+    }
+  ],
+  "temporary_files": [
+    {
+      "path": "uia-dump.txt",
+      "status": "removed",
+      "notes": "Volcado UIA: puede contener datos personales"
+    },
+    {
+      "path": "title-log.txt",
+      "status": "removed",
+      "notes": "Registro del monitor de título"
+    },
+    {
+      "path": "uia-dump-d3.txt",
+      "status": "removed",
+      "notes": "Prueba de profundidad limitada"
+    },
+    {
+      "path": "badge.tmp.py",
+      "status": "removed",
+      "notes": "Script de análisis del volcado"
+    },
+    {
+      "path": "uia-dump-1.txt",
+      "status": "removed",
+      "notes": "Volcado con un chat sin leer"
+    },
+    {
+      "path": "sampler.tmp.py",
+      "status": "removed",
+      "notes": "Muestreo numérico con el probe"
+    },
+    {
+      "path": "uia-dump-live.txt",
+      "status": "removed",
+      "notes": "Volcado del muestreo"
+    },
+    {
+      "path": "title-log-sampler.txt",
+      "status": "removed",
+      "notes": "Salida del muestreo"
+    },
+    {
+      "path": "offscreen.tmp.py",
+      "status": "removed",
+      "notes": "Prueba fuera de pantalla"
+    },
+    {
+      "path": "uia-dump-off.txt",
+      "status": "removed",
+      "notes": "Prueba fuera de pantalla"
+    },
+    {
+      "path": "title-log-off.txt",
+      "status": "removed",
+      "notes": "Prueba fuera de pantalla"
+    }
+  ],
+  "closeout": [
+    {
+      "id": "CL-TEMP",
+      "result": "done",
+      "evidence": "Temporales registrados eliminados con contractctl temp clean",
+      "approval_id": null,
+      "notes": ""
+    },
+    {
+      "id": "CL-GENERATED",
+      "result": "done",
+      "evidence": "No hay generados versionados; bin y obj están excluidos de git",
+      "approval_id": null,
+      "notes": ""
+    },
+    {
+      "id": "CL-COMMIT",
+      "result": "pending",
+      "evidence": null,
+      "approval_id": null,
+      "notes": ""
+    },
+    {
+      "id": "CL-WORKITEM",
+      "result": "not_applicable",
+      "evidence": null,
+      "approval_id": null,
+      "notes": "La tarea no tiene Work Item"
+    }
+  ],
+  "report_path": "report.md",
+  "next_action": "Registrar el hash del commit y cerrar la tarea",
+  "extensions": {}
+}

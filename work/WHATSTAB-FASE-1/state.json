@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.1",
+  "task_id": "WHATSTAB-FASE-1",
+  "updated_at": "2026-12-19T15:15:06+01:00",
+  "stage": "intake",
+  "status": "queued",
+  "user_acceptance": "unreviewed",
+  "delivery_plan": null,
+  "criterion_results": [
+    {
+      "id": "AC-01",
+      "result": "not_run",
+      "evidence": null,
+      "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-02",
+      "result": "not_run",
+      "evidence": null,
+      "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-03",
+      "result": "not_run",
+      "evidence": null,
+      "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-04",
+      "result": "not_run",
+      "evidence": null,
+      "notes": "Pendiente de iniciar"
+    }
+  ],
+  "tests": [],
+  "blockers": [],
+  "pending_approval": null,
+  "modified_files": [
+    "work/WHATSTAB-FASE-1/task.yaml",
+    "work/WHATSTAB-FASE-1/state.json",
+    "work/WHATSTAB-FASE-1/report.md"
+  ],
+  "approvals": [],
+  "temporary_files": [],
+  "closeout": [
+    {
+      "id": "CL-TEMP",
+      "result": "pending",
+      "evidence": null,
+      "approval_id": null,
+      "notes": ""
+    },
+    {
+      "id": "CL-GENERATED",
+      "result": "pending",
+      "evidence": null,
+      "approval_id": null,
+      "notes": ""
+    },
+    {
+      "id": "CL-COMMIT",
+      "result": "pending",
+      "evidence": null,
+      "approval_id": null,
+      "notes": ""
+    },
+    {
+      "id": "CL-WORKITEM",
+      "result": "pending",
+      "evidence": null,
+      "approval_id": null,
+      "notes": ""
+    }
+  ],
+  "report_path": "report.md",
+  "next_action": "Esperar a que se confirme la Fase 0 y a que el usuario apruebe el alcance",
+  "extensions": {}
+}

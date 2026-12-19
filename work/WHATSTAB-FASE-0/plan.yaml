@@ -1,0 +1,35 @@
+schema_version: "1.1"
+task_id: "WHATSTAB-FASE-0"
+plan_revision: 1
+summary: "Propuesta pendiente de aprobación: del probe mínimo a una recomendación de lectura de no leídos basada en evidencia."
+stages:
+  - id: "ST-01"
+    title: "Solución y localización de la ventana"
+    value: "Confirma cómo identificar de forma fiable la ventana de WhatsApp."
+    deliverables:
+      - "WhatsTab.sln con WhatsTab y WhatsTab.Probe, y .gitignore"
+      - "Comando find del probe"
+    acceptance_criteria: ["AC-01", "AC-02"]
+    depends_on: []
+  - id: "ST-02"
+    title: "Monitor del título"
+    value: "Permite comprobar si el título incluye el contador (N)."
+    deliverables:
+      - "Comando watch con duración configurable y registro con hora"
+    acceptance_criteria: ["AC-03"]
+    depends_on: ["ST-01"]
+  - id: "ST-03"
+    title: "Volcado del árbol UI Automation"
+    value: "Permite localizar los elementos que exponen los no leídos."
+    deliverables:
+      - "Comando dump con profundidad y fichero de salida configurables"
+    acceptance_criteria: ["AC-04", "AC-07"]
+    depends_on: ["ST-01"]
+  - id: "ST-04"
+    title: "Ejecución real, análisis y PROBE.md"
+    value: "Aporta la decisión sobre la estrategia de lectura que necesita la Fase 1."
+    deliverables:
+      - "PROBE.md con instrucciones, plantilla y hallazgos"
+      - "Recomendación entre WindowTitleSource y UiaSource"
+    acceptance_criteria: ["AC-05", "AC-06"]
+    depends_on: ["ST-02", "ST-03"]

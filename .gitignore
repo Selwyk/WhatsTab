@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+
+# Salidas del probe: pueden contener datos personales
+uia-dump*.txt
+title-log*.txt

@@ -1,0 +1,40 @@
+schema_version: "1.1"
+id: "WHATSTAB-FASE-1"
+title: "Fase 1: pestaña mínima con contador de no leídos (borrador)"
+type: "feature"
+profile: "general"
+autonomy: "balanced"
+risk: "low"
+origin:
+  kind: "manual"
+  work_item: null
+  repository: null
+objective: "Mostrar en una pestaña pegada al borde de la pantalla el número de chats sin leer y el estado de WhatsApp."
+scope:
+  in:
+    - "Pestaña WPF sin bordes, Topmost y sin icono en la barra de tareas"
+    - "IUnreadSource con UiaSource: insignia de «Chats» y, como reserva, el filtro «No leídos» (ver PROBE.md)"
+    - "Estado de WhatsApp: no abierto, conectado o contador sin actualizar (ventana minimizada)"
+  out:
+    - "Mostrar y ocultar la ventana de WhatsApp"
+    - "Icono de bandeja, interfaz de configuración e inicio con Windows"
+invariants:
+  - "WhatsApp no se modifica y sigue funcionando igual sin WhatsTab"
+  - "No se usa SetParent"
+acceptance_criteria:
+  - id: "AC-01"
+    description: "El contador coincide con los chats sin leer de WhatsApp con un retraso máximo aproximado de 5 s"
+    verification: "comparative"
+  - id: "AC-02"
+    description: "La pestaña refleja si WhatsApp está abierto o cerrado"
+    verification: "runtime"
+  - id: "AC-03"
+    description: "La pestaña queda pegada al borde, siempre visible y fuera de la barra de tareas"
+    verification: "runtime"
+  - id: "AC-04"
+    description: "dotnet build termina sin warnings nuevos"
+    verification: "automated"
+references:
+  - "CLAUDE.md"
+  - "work/WHATSTAB-FASE-0/"
+notes: "Borrador propuesto por el agente: el usuario no ha definido el alcance de la Fase 1. No se inicia sin confirmar la Fase 0 y aprobar este alcance."

@@ -1,0 +1,52 @@
+schema_version: "1.1"
+id: "WHATSTAB-FASE-0"
+title: "Fase 0: investigación de la ventana y del árbol UIA de WhatsApp"
+type: "spike"
+profile: "general"
+autonomy: "balanced"
+risk: "low"
+origin:
+  kind: "manual"
+  work_item: null
+  repository: null
+objective: "Averiguar con evidencia real si el número de chats sin leer puede leerse del título de la ventana de WhatsApp o de su árbol UI Automation, y con qué fiabilidad."
+scope:
+  in:
+    - "Solución WhatsTab con los proyectos WhatsTab (WPF, .NET 8, vacío) y WhatsTab.Probe (consola, .NET 8, FlaUI.UIA3)"
+    - "Probe: localizar la ventana principal, monitorizar su título y volcar el árbol UIA"
+    - "Ejecutar el probe con WhatsApp abierto y analizar los resultados"
+    - "PROBE.md con instrucciones, plantilla y hallazgos"
+  out:
+    - "Funcionalidad de la aplicación WPF (pestaña, contador, bandeja, configuración)"
+    - "Mover, ocultar, enfocar o redimensionar la ventana de WhatsApp"
+    - "README.md definitivo"
+invariants:
+  - "WhatsApp no se modifica: sin inyección, hooks en su proceso ni cambios en sus ficheros"
+  - "El probe es de solo lectura: no invoca patrones UIA de acción ni envía entrada a WhatsApp"
+  - "No se usa SetParent"
+  - "Nombres de contactos, teléfonos y mensajes no salen del volcado local: no se copian a PROBE.md, al contrato ni a git"
+acceptance_criteria:
+  - id: "AC-01"
+    description: "La solución contiene ambos proyectos para .NET 8 y compila con dotnet build sin warnings"
+    verification: "automated"
+  - id: "AC-02"
+    description: "El probe muestra HWND, clase, título, PID y rectángulo de la ventana principal, coincidentes con una enumeración independiente"
+    verification: "runtime"
+  - id: "AC-03"
+    description: "El probe monitoriza el título durante N minutos (3 por defecto) y registra cada cambio con su hora"
+    verification: "runtime"
+  - id: "AC-04"
+    description: "El probe vuelca a uia-dump.txt profundidad, ControlType, Name, AutomationId y ClassName, con profundidad máxima configurable"
+    verification: "runtime"
+  - id: "AC-05"
+    description: "PROBE.md contiene instrucciones de uso, plantilla y hallazgos rellenados a partir de ejecuciones reales, sin datos personales"
+    verification: "documentation"
+  - id: "AC-06"
+    description: "Queda determinado si el título y el árbol UIA exponen los no leídos, contrastado con el número real que indique el usuario, y se recomienda una estrategia"
+    verification: "comparative"
+  - id: "AC-07"
+    description: "El código del probe solo usa operaciones de lectura sobre WhatsApp"
+    verification: "manual"
+references:
+  - "CLAUDE.md"
+notes: "uia-dump.txt puede contener datos personales: se excluye de git y se trata como temporal."
