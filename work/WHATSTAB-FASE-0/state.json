@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
   "task_id": "WHATSTAB-FASE-0",
-  "updated_at": "2026-12-19T15:34:17+01:00",
-  "stage": "handoff",
-  "status": "in_progress",
-  "user_acceptance": "unreviewed",
+  "updated_at": "2026-12-19T15:37:48+01:00",
+  "stage": "closed",
+  "status": "done",
+  "user_acceptance": "accepted",
   "delivery_plan": {
     "path": "plan.yaml",
     "plan_revision": 1,
@@ -305,9 +305,9 @@
     },
     {
       "id": "CL-COMMIT",
-      "result": "pending",
-      "evidence": null,
-      "approval_id": null,
+      "result": "done",
+      "evidence": "Commit 7400b95",
+      "approval_id": "AP-03",
       "notes": ""
     },
     {
@@ -319,6 +319,6 @@
     }
   ],
   "report_path": "report.md",
-  "next_action": "Registrar el hash del commit y cerrar la tarea",
+  "next_action": "Ninguna: revisar el alcance de la Fase 1",
   "extensions": {}
 }

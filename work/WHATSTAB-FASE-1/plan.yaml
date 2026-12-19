@@ -1,0 +1,29 @@
+schema_version: "1.1"
+task_id: "WHATSTAB-FASE-1"
+plan_revision: 1
+summary: "Propuesta pendiente de aprobación: del contador fiable a una pestaña usable y medida en condiciones reales."
+stages:
+  - id: "ST-01"
+    title: "Lectura fiable del contador"
+    value: "Da el número correcto, o reconoce que no puede leerlo, sin recorrer todo el árbol UIA."
+    deliverables:
+      - "IUnreadSource, UiaSource y selectores centralizados"
+      - "Proyecto WhatsTab.Tests con pruebas de la interpretación de la insignia y de los estados"
+    acceptance_criteria: ["AC-04", "AC-05"]
+    depends_on: []
+  - id: "ST-02"
+    title: "Pestaña en el borde"
+    value: "Permite ver el contador y el estado de WhatsApp de un vistazo."
+    deliverables:
+      - "Pestaña WPF en el borde derecho del monitor principal, con número, estado y opción de salir"
+      - "Configuración JSON mínima y log sin datos personales en APPDATA"
+    acceptance_criteria: ["AC-02", "AC-03"]
+    depends_on: ["ST-01"]
+  - id: "ST-03"
+    title: "Verificación real y consumo"
+    value: "Confirma el retraso y el consumo antes de construir la Fase 2 encima."
+    deliverables:
+      - "Medición del retraso con mensajes reales y del consumo en reposo"
+      - "Informe con resultados y límites"
+    acceptance_criteria: ["AC-01", "AC-06"]
+    depends_on: ["ST-02"]

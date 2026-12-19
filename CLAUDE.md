@@ -41,9 +41,9 @@ WhatsApp debe seguir funcionando exactamente igual sin WhatsTab.
 
 ## Diseño
 
-- Lectura de no leídos detrás de una interfaz `IUnreadSource`, con estrategias
-  intercambiables (`WindowTitleSource`, `UiaSource`). Selección automática de la
-  que funcione y caída a la otra si falla.
+- Lectura de no leídos detrás de una interfaz `IUnreadSource`, implementada con
+  `UiaSource`: insignia de «Chats» y, si falla, el filtro «No leídos». El título de la
+  ventana no incluye el contador (ver `PROBE.md`).
 - Selectores UIA centralizados en un único sitio (clase o fichero de configuración).
 - Preferir eventos (cambio de nombre de ventana, `EVENT_SYSTEM_FOREGROUND`, eventos
   UIA) a polling. Si hay polling, intervalo configurable (por defecto 3 s).
@@ -65,8 +65,8 @@ WhatsApp debe seguir funcionando exactamente igual sin WhatsTab.
 - Clic en la pestaña: si WhatsApp no está abierto, lanzarlo; si lo está, colocar su
   ventana pegada a la pestaña (respetando el área de trabajo del monitor), mostrarla
   y darle el foco, con animación de deslizamiento opcional.
-- Al perder WhatsApp el foco o al volver a pulsar la pestaña: ocultarla (minimizar o
-  mover fuera de pantalla, configurable).
+- Al perder WhatsApp el foco o al volver a pulsar la pestaña: ocultarla moviéndola fuera
+  de pantalla. No minimizarla: el árbol UIA se congela y el contador deja de actualizarse.
 - Recordar el tamaño preferido de la ventana de WhatsApp.
 - Detectar si el usuario cierra WhatsApp y reflejarlo en la pestaña.
 

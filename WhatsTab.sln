@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WhatsTab", "WhatsTab\WhatsT
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WhatsTab.Probe", "WhatsTab.Probe\WhatsTab.Probe.csproj", "{96922C00-D35B-458A-A19E-C5402BAEC5AB}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WhatsTab.Tests", "WhatsTab.Tests\WhatsTab.Tests.csproj", "{ABEDD841-ED44-4AD1-87F3-94823A415E1D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,6 +43,18 @@ Global
 		{96922C00-D35B-458A-A19E-C5402BAEC5AB}.Release|x64.Build.0 = Release|Any CPU
 		{96922C00-D35B-458A-A19E-C5402BAEC5AB}.Release|x86.ActiveCfg = Release|Any CPU
 		{96922C00-D35B-458A-A19E-C5402BAEC5AB}.Release|x86.Build.0 = Release|Any CPU
+		{ABEDD841-ED44-4AD1-87F3-94823A415E1D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ABEDD841-ED44-4AD1-87F3-94823A415E1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ABEDD841-ED44-4AD1-87F3-94823A415E1D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{ABEDD841-ED44-4AD1-87F3-94823A415E1D}.Debug|x64.Build.0 = Debug|Any CPU
+		{ABEDD841-ED44-4AD1-87F3-94823A415E1D}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{ABEDD841-ED44-4AD1-87F3-94823A415E1D}.Debug|x86.Build.0 = Debug|Any CPU
+		{ABEDD841-ED44-4AD1-87F3-94823A415E1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ABEDD841-ED44-4AD1-87F3-94823A415E1D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ABEDD841-ED44-4AD1-87F3-94823A415E1D}.Release|x64.ActiveCfg = Release|Any CPU
+		{ABEDD841-ED44-4AD1-87F3-94823A415E1D}.Release|x64.Build.0 = Release|Any CPU
+		{ABEDD841-ED44-4AD1-87F3-94823A415E1D}.Release|x86.ActiveCfg = Release|Any CPU
+		{ABEDD841-ED44-4AD1-87F3-94823A415E1D}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,9 +1,4 @@
-﻿<Application x:Class="WhatsTab.App"
+<Application x:Class="WhatsTab.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:WhatsTab"
-             StartupUri="MainWindow.xaml">
-    <Application.Resources>
-         
-    </Application.Resources>
-</Application>
+             ShutdownMode="OnMainWindowClose" />

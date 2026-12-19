@@ -1,59 +1,215 @@
 {
   "schema_version": "1.1",
   "task_id": "WHATSTAB-FASE-1",
-  "updated_at": "2026-12-19T15:15:06+01:00",
-  "stage": "intake",
-  "status": "queued",
+  "updated_at": "2026-12-19T19:06:27+01:00",
+  "stage": "handoff",
+  "status": "in_progress",
   "user_acceptance": "unreviewed",
-  "delivery_plan": null,
+  "delivery_plan": {
+    "path": "plan.yaml",
+    "plan_revision": 1,
+    "active_stage_id": null,
+    "stages": [
+      {
+        "id": "ST-01",
+        "status": "completed",
+        "started_at": "2026-12-19T15:42:11+01:00",
+        "completed_at": "2026-12-19T18:55:36+01:00",
+        "evidence": [
+          "T-01, T-02, T-04 y T-06"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ST-02",
+        "status": "completed",
+        "started_at": "2026-12-19T18:55:36+01:00",
+        "completed_at": "2026-12-19T18:55:38+01:00",
+        "evidence": [
+          "T-03 y T-06"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ST-03",
+        "status": "completed",
+        "started_at": "2026-12-19T18:55:37+01:00",
+        "completed_at": "2026-12-19T18:55:39+01:00",
+        "evidence": [
+          "T-05, T-06 y T-07"
+        ],
+        "notes": ""
+      }
+    ]
+  },
   "criterion_results": [
     {
       "id": "AC-01",
-      "result": "not_run",
-      "evidence": null,
-      "notes": "Pendiente de iniciar"
+      "result": "passed",
+      "evidence": "T-04 y T-06",
+      "notes": "Retraso valorado por el usuario, sin cronometrar"
     },
     {
       "id": "AC-02",
-      "result": "not_run",
-      "evidence": null,
+      "result": "passed",
+      "evidence": "T-06",
       "notes": "Pendiente de iniciar"
     },
     {
       "id": "AC-03",
-      "result": "not_run",
-      "evidence": null,
+      "result": "passed",
+      "evidence": "T-03",
       "notes": "Pendiente de iniciar"
     },
     {
       "id": "AC-04",
-      "result": "not_run",
-      "evidence": null,
+      "result": "passed",
+      "evidence": "T-01",
       "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-05",
+      "result": "passed",
+      "evidence": "T-02 y T-06",
+      "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-06",
+      "result": "passed",
+      "evidence": "T-05 y T-07",
+      "notes": "Se mide memoria privada; el conjunto de trabajo total supera 80 MB"
     }
   ],
-  "tests": [],
+  "tests": [
+    {
+      "id": "T-01",
+      "kind": "build",
+      "procedure": "dotnet build WhatsTab.sln",
+      "environment": "Local, SDK .NET 10, destino net8.0-windows",
+      "result": "passed",
+      "evidence": "0 advertencias, 0 errores"
+    },
+    {
+      "id": "T-02",
+      "kind": "unit",
+      "procedure": "dotnet test WhatsTab.sln",
+      "environment": "Local",
+      "result": "passed",
+      "evidence": "26 pruebas superadas"
+    },
+    {
+      "id": "T-03",
+      "kind": "runtime",
+      "procedure": "Comprobar posición y estilos de la ventana",
+      "environment": "Dos monitores, principal al 125 %",
+      "result": "passed",
+      "evidence": "Borde derecho del área de trabajo del principal, topmost, toolwindow y sin foco"
+    },
+    {
+      "id": "T-04",
+      "kind": "comparative",
+      "procedure": "Contraste del contador con un volcado del probe",
+      "environment": "WhatsApp visible, 0 chats sin leer",
+      "result": "passed",
+      "evidence": "Ambos indican 0"
+    },
+    {
+      "id": "T-05",
+      "kind": "runtime",
+      "procedure": "CPU y memoria en reposo, 60 s y después 24 min de uso",
+      "environment": "Compilación Debug, WhatsApp visible",
+      "result": "passed",
+      "evidence": "CPU por debajo de 0,2 % de un núcleo; memoria privada 45 MB al arrancar y 65 MB a los 24 min"
+    },
+    {
+      "id": "T-06",
+      "kind": "comparative",
+      "procedure": "Mensaje real, minimizar y restaurar, cerrar y abrir WhatsApp",
+      "environment": "WhatsApp real, 19-12-2026 18:45",
+      "result": "passed",
+      "evidence": "El usuario confirma «Todo bien»; el log registra 0 a 1, Paused, 1, NotRunning y 1 de nuevo"
+    },
+    {
+      "id": "T-07",
+      "kind": "runtime",
+      "procedure": "20000 lecturas seguidas con UiaSource en un programa temporal",
+      "environment": "WhatsApp real",
+      "result": "passed",
+      "evidence": "Memoria entre 24 y 32 MB, handles estables y 0 fallos"
+    }
+  ],
   "blockers": [],
   "pending_approval": null,
   "modified_files": [
     "work/WHATSTAB-FASE-1/task.yaml",
     "work/WHATSTAB-FASE-1/state.json",
-    "work/WHATSTAB-FASE-1/report.md"
+    "work/WHATSTAB-FASE-1/report.md",
+    "work/WHATSTAB-FASE-1/plan.yaml",
+    "CLAUDE.md",
+    "work/WHATSTAB-FASE-0/state.json",
+    "work/WHATSTAB-FASE-0/report.md",
+    "WhatsTab.sln",
+    "WhatsTab.Tests/AppSettingsTests.cs",
+    "WhatsTab.Tests/TabDisplayTests.cs",
+    "WhatsTab.Tests/UnreadInterpreterTests.cs",
+    "WhatsTab.Tests/WhatsTab.Tests.csproj",
+    "WhatsTab/AppSettings.cs",
+    "WhatsTab/Log.cs",
+    "WhatsTab/NativeMethods.cs",
+    "WhatsTab/TabDisplay.cs",
+    "WhatsTab/TabWindow.xaml",
+    "WhatsTab/TabWindow.xaml.cs",
+    "WhatsTab/Unread/IUnreadSource.cs",
+    "WhatsTab/Unread/Selectors.cs",
+    "WhatsTab/Unread/UiaSource.cs",
+    "WhatsTab/Unread/UnreadInterpreter.cs",
+    "WhatsTab/Unread/UnreadReading.cs",
+    "WhatsTab/UnreadMonitor.cs",
+    "WhatsTab/WhatsAppLocator.cs",
+    "WhatsTab/app.manifest",
+    "WhatsTab/App.xaml",
+    "WhatsTab/App.xaml.cs",
+    "WhatsTab/MainWindow.xaml",
+    "WhatsTab/MainWindow.xaml.cs",
+    "WhatsTab/WhatsTab.csproj"
   ],
-  "approvals": [],
-  "temporary_files": [],
+  "approvals": [
+    {
+      "id": "AP-01",
+      "action": "Aprobar el plan de la Fase 1 e iniciar la implementación, con AC-05, AC-06 y el proyecto de pruebas xUnit",
+      "target": "WhatsTab y WhatsTab.Tests",
+      "environment": "Repositorio local",
+      "granted_at": "2026-12-19T15:42:10+01:00",
+      "reference": "Mensaje del usuario del 19-12-2026: «Apruebo el plan»"
+    },
+    {
+      "id": "AP-02",
+      "action": "Commit local de la Fase 1",
+      "target": "Código, pruebas, CLAUDE.md y contratos, incluido el cierre de la Fase 0",
+      "environment": "Repositorio local, sin push",
+      "granted_at": "2026-12-19T19:06:26+01:00",
+      "reference": "Mensaje del usuario del 19-12-2026: «Haz el commit»"
+    }
+  ],
+  "temporary_files": [
+    {
+      "path": "uia-dump.txt",
+      "status": "removed",
+      "notes": "Contraste puntual del contador"
+    }
+  ],
   "closeout": [
     {
       "id": "CL-TEMP",
-      "result": "pending",
-      "evidence": null,
+      "result": "done",
+      "evidence": "Volcado de contraste eliminado",
       "approval_id": null,
       "notes": ""
     },
     {
       "id": "CL-GENERATED",
-      "result": "pending",
-      "evidence": null,
+      "result": "done",
+      "evidence": "No hay generados versionados; bin y obj están excluidos de git",
       "approval_id": null,
       "notes": ""
     },
@@ -66,13 +222,13 @@
     },
     {
       "id": "CL-WORKITEM",
-      "result": "pending",
+      "result": "not_applicable",
       "evidence": null,
       "approval_id": null,
-      "notes": ""
+      "notes": "La tarea no tiene Work Item"
     }
   ],
   "report_path": "report.md",
-  "next_action": "Esperar a que se confirme la Fase 0 y a que el usuario apruebe el alcance",
+  "next_action": "Registrar el hash del commit y cerrar la tarea",
   "extensions": {}
 }

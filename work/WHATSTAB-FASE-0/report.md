@@ -1,6 +1,6 @@
 # Informe de tarea — WHATSTAB-FASE-0
 
-**Estado:** pendiente de autorización del commit. **Fase:** handoff. **Fecha:** 19-12-2026.
+**Estado:** done. **Fase:** closed. **Fecha:** 19-12-2026.
 
 ## Objetivo y resultado
 
@@ -42,11 +42,11 @@ ST-01 a ST-04: `completed`. AC-01 a AC-07: `passed`.
 
 - Los selectores dependen del idioma y de la versión de WhatsApp.
 - Sin comprobar: lo indicado en «Sin comprobar» de `PROBE.md`.
-- `CLAUDE.md` aún menciona `WindowTitleSource` y minimizar como opciones; conviene ajustarlo al
-  aprobar la Fase 1.
+- `CLAUDE.md` se ajustó a estos hallazgos al aprobar la Fase 1: `UiaSource` como fuente y no
+  minimizar WhatsApp para ocultarlo.
 
 ## Cierre
 
-CL-TEMP y CL-GENERATED: `done`. CL-WORKITEM: `not_applicable`. CL-COMMIT: `pending`.
+CL-TEMP y CL-GENERATED: `done`. CL-WORKITEM: `not_applicable`. CL-COMMIT: `done` (7400b95, AP-03).
 
-**Aceptación del usuario:** no revisada.
+**Aceptación del usuario:** aceptada el 19-12-2026 («Apruebo ambas»).
