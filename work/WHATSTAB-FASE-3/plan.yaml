@@ -1,0 +1,37 @@
+schema_version: "1.1"
+task_id: "WHATSTAB-FASE-3"
+plan_revision: 1
+summary: "Propuesta pendiente de aprobación: primero la posición en cualquier borde y monitor, después la bandeja y la configuración, y por último la instalación."
+stages:
+  - id: "ST-01"
+    title: "Pestaña en cualquier borde y monitor"
+    value: "Permite colocar la pestaña donde moleste menos, con WhatsApp siempre pegado a ella."
+    deliverables:
+      - "Arrastre, ajuste al borde y posición guardada"
+      - "Cálculos del panel para los cuatro bordes, con pruebas unitarias"
+    acceptance_criteria: ["AC-01", "AC-02"]
+    depends_on: []
+  - id: "ST-02"
+    title: "Cambios de monitor y escala"
+    value: "Evita perder la pestaña o WhatsApp al acoplar, desacoplar o cambiar la escala."
+    deliverables:
+      - "Comportamiento al desconectar y reconectar monitores"
+      - "Pruebas reales con escalas distintas"
+    acceptance_criteria: ["AC-03", "AC-04"]
+    depends_on: ["ST-01"]
+  - id: "ST-03"
+    title: "Bandeja y configuración"
+    value: "Permite ajustar y cerrar WhatsTab sin editar archivos."
+    deliverables:
+      - "Icono de bandeja con menú"
+      - "Ventana de configuración que se aplica al momento"
+    acceptance_criteria: ["AC-05", "AC-06"]
+    depends_on: ["ST-01"]
+  - id: "ST-04"
+    title: "Instalación e inicio con Windows"
+    value: "Permite usar WhatsTab a diario sin depender de la carpeta de desarrollo."
+    deliverables:
+      - "Scripts de instalación y desinstalación para el usuario actual"
+      - "Opción Iniciar con Windows y README actualizado"
+    acceptance_criteria: ["AC-07", "AC-08"]
+    depends_on: ["ST-02", "ST-03"]

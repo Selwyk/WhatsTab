@@ -1,4 +1,5 @@
 using WhatsTab.Panel;
+using WhatsTab.Placement;
 
 namespace WhatsTab.Tests;
 

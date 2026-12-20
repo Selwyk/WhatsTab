@@ -16,16 +16,34 @@ dotnet test WhatsTab.sln
 dotnet run --project WhatsTab
 ```
 
+## Instalar y desinstalar
+
+Los scripts instalan WhatsTab solo para tu usuario, sin permisos de administrador:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install.ps1
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\uninstall.ps1
+```
+
+La instalación compila WhatsTab, lo copia en `%LOCALAPPDATA%\Programs\WhatsTab`, crea un acceso
+directo en el menú Inicio y lo abre. Para actualizar, vuelve a ejecutar `install.ps1`. La
+desinstalación conserva la configuración de `%APPDATA%\WhatsTab`.
+
 ## Uso
 
-La pestaña aparece en el borde derecho del monitor principal.
+La primera vez, la pestaña aparece en el borde derecho del monitor principal.
 
 | Acción | Resultado |
 | --- | --- |
 | Clic | Muestra WhatsApp junto a la pestaña, o lo oculta si lo estás usando. Si está cerrado, lo abre |
+| Arrastrar | Lleva la pestaña a cualquier borde de cualquier monitor; WhatsTab recuerda el sitio |
 | Cambiar a otra aplicación | Oculta WhatsApp, si ya has usado la pestaña |
 | Abrir WhatsApp desde la barra de tareas, Alt+Tab o una notificación | Lo muestra junto a la pestaña |
-| Botón derecho → Salir | Cierra WhatsTab y deja WhatsApp a la vista |
+| Botón derecho en la pestaña, o clic en el icono de la bandeja | Abre el menú: Configuración, Iniciar con Windows y Salir |
+| Salir | Cierra WhatsTab y deja WhatsApp a la vista |
 
 Puedes cambiar el tamaño de la ventana de WhatsApp: WhatsTab lo recuerda.
 
@@ -38,10 +56,15 @@ Puedes cambiar el tamaño de la ventana de WhatsApp: WhatsTab lo recuerda.
 
 ## Configuración
 
+En **Configuración** puedes elegir el borde, el monitor, cada cuánto se lee el contador y si
+WhatsTab se inicia con Windows. Los cambios se aplican al momento. El inicio con Windows está
+desactivado por defecto.
+
+Si el monitor elegido no está conectado, la pestaña pasa al principal y vuelve al suyo al reconectarlo.
+
 Los archivos están en `%APPDATA%\WhatsTab`:
 
-- `settings.json`: `pollSeconds`, segundos entre lecturas (de 1 a 60, 3 por defecto). Reinicia
-  WhatsTab para aplicar los cambios.
+- `settings.json`: opciones de la ventana de configuración. Si lo editas a mano, reinicia WhatsTab.
 - `window.json`: posición y tamaño de WhatsApp. Lo gestiona WhatsTab.
 - `logs\whatstab.log`: diagnóstico, sin nombres ni mensajes.
 
@@ -58,6 +81,5 @@ inesperada, WhatsApp puede quedarse ahí aunque lo abras desde el menú Inicio.
 
 - No minimices WhatsApp si quieres el contador al día: deja de actualizarse hasta que lo restaures.
 - Solo reconoce la interfaz de WhatsApp en español o inglés; el inglés no se ha probado.
-- La pestaña está fija en el borde derecho del monitor principal.
 - Una actualización de WhatsApp puede impedir la lectura. Los valores que hay que ajustar están en
   `WhatsTab/Unread/Selectors.cs`; [PROBE.md](PROBE.md) explica cómo averiguarlos.

@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.1",
+  "task_id": "WHATSTAB-FASE-3",
+  "updated_at": "2026-12-20T21:00:21+01:00",
+  "stage": "closed",
+  "status": "done",
+  "user_acceptance": "accepted",
+  "delivery_plan": {
+    "path": "plan.yaml",
+    "plan_revision": 1,
+    "active_stage_id": null,
+    "stages": [
+      {
+        "id": "ST-01",
+        "status": "completed",
+        "started_at": "2026-12-20T18:51:23+01:00",
+        "completed_at": "2026-12-20T19:02:55+01:00",
+        "evidence": [
+          "TS-01, TS-02"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ST-02",
+        "status": "completed",
+        "started_at": "2026-12-20T19:02:56+01:00",
+        "completed_at": "2026-12-20T20:58:50+01:00",
+        "evidence": [
+          "TS-05"
+        ],
+        "notes": "Código terminado; faltan pruebas del usuario"
+      },
+      {
+        "id": "ST-03",
+        "status": "completed",
+        "started_at": "2026-12-20T19:02:57+01:00",
+        "completed_at": "2026-12-20T20:58:51+01:00",
+        "evidence": [
+          "TS-05"
+        ],
+        "notes": "Código terminado; faltan pruebas del usuario"
+      },
+      {
+        "id": "ST-04",
+        "status": "completed",
+        "started_at": "2026-12-20T19:02:57+01:00",
+        "completed_at": "2026-12-20T20:58:51+01:00",
+        "evidence": [
+          "TS-05"
+        ],
+        "notes": "Código terminado; faltan pruebas del usuario"
+      }
+    ]
+  },
+  "criterion_results": [
+    {
+      "id": "AC-01",
+      "result": "passed",
+      "evidence": "TS-01, TS-02",
+      "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-02",
+      "result": "passed",
+      "evidence": "TS-01, TS-02",
+      "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-03",
+      "result": "passed",
+      "evidence": "TS-05: Mensaje del usuario del 20-12-2026: «Las pruebas han ido bien»",
+      "notes": "Requiere prueba del usuario (TS-05)"
+    },
+    {
+      "id": "AC-04",
+      "result": "passed",
+      "evidence": "TS-05: Mensaje del usuario del 20-12-2026: «Las pruebas han ido bien»",
+      "notes": "Requiere prueba del usuario (TS-05)"
+    },
+    {
+      "id": "AC-05",
+      "result": "passed",
+      "evidence": "TS-05: Mensaje del usuario del 20-12-2026: «Las pruebas han ido bien»",
+      "notes": "Requiere prueba del usuario (TS-05)"
+    },
+    {
+      "id": "AC-06",
+      "result": "passed",
+      "evidence": "TS-01, TS-03",
+      "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-07",
+      "result": "passed",
+      "evidence": "TS-05: Mensaje del usuario del 20-12-2026: «Las pruebas han ido bien»",
+      "notes": "Requiere prueba del usuario (TS-05)"
+    },
+    {
+      "id": "AC-08",
+      "result": "passed",
+      "evidence": "TS-01, TS-04, README.md",
+      "notes": "Pendiente de iniciar"
+    }
+  ],
+  "tests": [
+    {
+      "id": "TS-01",
+      "kind": "unit",
+      "procedure": "dotnet test WhatsTab.sln",
+      "environment": "Local",
+      "result": "passed",
+      "evidence": "48 pruebas superadas"
+    },
+    {
+      "id": "TS-02",
+      "kind": "runtime",
+      "procedure": "Clics y arrastre simulados a los 4 bordes y al segundo monitor, con reinicio",
+      "environment": "Windows 11, dos monitores al 125 %",
+      "result": "passed",
+      "evidence": "WhatsApp pegado y dentro del área en cada borde; posición conservada; 3 de 3 clics correctos nada más arrancar"
+    },
+    {
+      "id": "TS-03",
+      "kind": "runtime",
+      "procedure": "Menú y ventana de configuración mediante UI Automation",
+      "environment": "Windows 11, dos monitores al 125 %",
+      "result": "passed",
+      "evidence": "Los 4 bordes se aplican al momento; intervalo guardado; cerrar la ventana no cierra WhatsTab"
+    },
+    {
+      "id": "TS-04",
+      "kind": "runtime",
+      "procedure": "Medición de la versión Release en reposo",
+      "environment": "Windows 11, dos monitores al 125 %",
+      "result": "passed",
+      "evidence": "Memoria privada 31 MB a los 16 s; CPU 0,13 % de un núcleo, medida antes de pasar al dibujo por software"
+    },
+    {
+      "id": "TS-05",
+      "kind": "uat",
+      "procedure": "Instalar, bandeja, reinicio del Explorador, inicio con Windows, desconexión de monitor, escalas 100/150 % y desinstalación",
+      "environment": "Equipo del usuario",
+      "result": "passed",
+      "evidence": "Mensaje del usuario del 20-12-2026: «Las pruebas han ido bien»"
+    }
+  ],
+  "blockers": [],
+  "pending_approval": null,
+  "modified_files": [
+    "work/WHATSTAB-FASE-3/task.yaml",
+    "work/WHATSTAB-FASE-3/plan.yaml",
+    "work/WHATSTAB-FASE-3/state.json",
+    "work/WHATSTAB-FASE-3/report.md",
+    "work/WHATSTAB-FASE-2/state.json",
+    "work/WHATSTAB-FASE-2/report.md",
+    "README.md",
+    "WhatsTab.Tests/AppSettingsTests.cs",
+    "WhatsTab.Tests/PanelGeometryTests.cs",
+    "WhatsTab.Tests/PanelStateTests.cs",
+    "WhatsTab.Tests/TabGeometryTests.cs",
+    "WhatsTab/App.xaml.cs",
+    "WhatsTab/AppSettings.cs",
+    "WhatsTab/Autostart.cs",
+    "WhatsTab/NativeMethods.cs",
+    "WhatsTab/Panel/PanelGeometry.cs",
+    "WhatsTab/Panel/PanelState.cs",
+    "WhatsTab/Panel/PixelRect.cs",
+    "WhatsTab/Panel/WhatsAppPanel.cs",
+    "WhatsTab/Placement/MonitorArea.cs",
+    "WhatsTab/Placement/PixelRect.cs",
+    "WhatsTab/Placement/TabGeometry.cs",
+    "WhatsTab/SettingsWindow.xaml",
+    "WhatsTab/SettingsWindow.xaml.cs",
+    "WhatsTab/TabWindow.xaml",
+    "WhatsTab/TabWindow.xaml.cs",
+    "WhatsTab/TrayIcon.cs",
+    "WhatsTab/UnreadMonitor.cs",
+    "WhatsTab/WhatsTab.csproj",
+    "WhatsTab/WhatsTab.ico",
+    "scripts/install.ps1",
+    "scripts/uninstall.ps1"
+  ],
+  "approvals": [
+    {
+      "id": "AP-01",
+      "action": "Aprobar el alcance y el plan de la Fase 3 e iniciar la implementación",
+      "target": "WhatsTab, scripts de instalación y README.md",
+      "environment": "Repositorio local; la instalación la ejecuta el usuario",
+      "granted_at": "2026-12-20T18:51:22+01:00",
+      "reference": "Mensaje del usuario del 20-12-2026: «Apruebo el plan»"
+    },
+    {
+      "id": "AP-02",
+      "action": "Hacer el commit de la Fase 3",
+      "target": "Repositorio local WhatsTab, rama master",
+      "environment": "Local, sin push",
+      "granted_at": "2026-12-20T20:59:32+01:00",
+      "reference": "Mensaje del usuario del 20-12-2026: «Haz el commit»"
+    }
+  ],
+  "temporary_files": [],
+  "closeout": [
+    {
+      "id": "CL-TEMP",
+      "result": "done",
+      "evidence": "Borrados los guiones de prueba y las publicaciones del área temporal",
+      "approval_id": null,
+      "notes": ""
+    },
+    {
+      "id": "CL-GENERATED",
+      "result": "done",
+      "evidence": "bin/ y obj/ excluidos por .gitignore",
+      "approval_id": null,
+      "notes": ""
+    },
+    {
+      "id": "CL-COMMIT",
+      "result": "done",
+      "evidence": "Commit 56cc27f",
+      "approval_id": "AP-02",
+      "notes": ""
+    },
+    {
+      "id": "CL-WORKITEM",
+      "result": "not_applicable",
+      "evidence": null,
+      "approval_id": null,
+      "notes": "El proyecto no tiene Work Item"
+    }
+  ],
+  "report_path": "report.md",
+  "next_action": "Ninguna",
+  "extensions": {}
+}

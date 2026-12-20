@@ -4,18 +4,13 @@
         Title="WhatsTab" Width="40" Height="120"
         WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
         Topmost="True" ShowInTaskbar="False" ShowActivated="False" WindowStartupLocation="Manual">
-    <Border x:Name="TabBorder" CornerRadius="8,0,0,8" Background="#202C33" Opacity="0.85"
-            Cursor="Hand" MouseLeftButtonUp="OnClick">
-        <Border.ContextMenu>
-            <ContextMenu>
-                <MenuItem Header="Salir" Click="OnExit" />
-            </ContextMenu>
-        </Border.ContextMenu>
+    <Border x:Name="TabBorder" Background="#202C33" Opacity="0.85" Cursor="Hand"
+            MouseLeftButtonDown="OnMouseDown" MouseMove="OnMouseMove" MouseLeftButtonUp="OnMouseUp"
+            LostMouseCapture="OnLostCapture">
         <Grid>
             <TextBlock x:Name="CountText" HorizontalAlignment="Center" VerticalAlignment="Center"
                        Foreground="White" FontSize="18" FontWeight="SemiBold" />
-            <Ellipse x:Name="StatusDot" Width="8" Height="8" Margin="0,0,0,12"
-                     HorizontalAlignment="Center" VerticalAlignment="Bottom" />
+            <Ellipse x:Name="StatusDot" Width="8" Height="8" />
         </Grid>
     </Border>
 </Window>

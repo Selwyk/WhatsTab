@@ -7,6 +7,14 @@ internal sealed class UnreadMonitor(TimeSpan interval, Func<IUnreadSource> creat
 {
     private readonly ManualResetEventSlim _stop = new();
     private Thread? _thread;
+    private long _intervalTicks = interval.Ticks;
+
+    /// <summary>Tiempo entre lecturas. Se aplica a partir de la siguiente.</summary>
+    public TimeSpan Interval
+    {
+        get => new(Interlocked.Read(ref _intervalTicks));
+        set => Interlocked.Exchange(ref _intervalTicks, value.Ticks);
+    }
 
     /// <summary>Se lanza desde el hilo del monitor.</summary>
     public event Action<UnreadReading>? Changed;
@@ -41,7 +49,7 @@ internal sealed class UnreadMonitor(TimeSpan interval, Func<IUnreadSource> creat
             Log.Write($"Estado: {reading.Status}, chats sin leer: {reading.Count?.ToString() ?? "-"}{(reading.IsCapped ? "+" : "")}");
             Changed?.Invoke(reading);
         }
-        while (!_stop.Wait(interval));
+        while (!_stop.Wait(Interval));
     }
 
     private static UnreadReading ReadOnce(IntPtr window, IUnreadSource source)

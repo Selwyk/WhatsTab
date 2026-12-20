@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text.Json;
+using WhatsTab.Placement;
 
 namespace WhatsTab.Panel;
 

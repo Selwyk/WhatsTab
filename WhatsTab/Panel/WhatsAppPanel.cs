@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Windows.Threading;
 using Microsoft.Win32;
+using WhatsTab.Placement;
 using WhatsTab.Unread;
 using static WhatsTab.NativeMethods;
 
@@ -17,7 +18,7 @@ internal sealed class WhatsAppPanel : IDisposable
 {
     private static readonly TimeSpan LaunchTimeout = TimeSpan.FromSeconds(30);
 
-    private readonly Func<PixelRect> _getTab;
+    private readonly Func<TabPlacement> _getTab;
     private readonly string _statePath;
     private readonly WhatsAppLocator _locator = new();
     private readonly ForegroundWatcher _foreground;
@@ -28,9 +29,10 @@ internal sealed class WhatsAppPanel : IDisposable
     private PanelState _state;
     private IntPtr _hiddenWindow;  // Ventana que ha ocultado esta ejecución.
     private IntPtr _previousFocus; // Última ventana ajena con el foco, para devolvérselo.
+    private PixelRect _placed;     // Último rectángulo puesto por WhatsTab.
     private bool _managed;         // Falso hasta el primer uso de la pestaña.
 
-    public WhatsAppPanel(Func<PixelRect> getTab, string statePath)
+    public WhatsAppPanel(Func<TabPlacement> getTab, string statePath)
     {
         _getTab = getTab;
         _statePath = statePath;
@@ -56,6 +58,16 @@ internal sealed class WhatsAppPanel : IDisposable
         else Show(window);
     }
 
+    /// <summary>La pestaña ha cambiado de sitio: si WhatsApp está a la vista, la acompaña.</summary>
+    public void FollowTab()
+    {
+        var window = _locator.FindWindow();
+        if (!_managed || window == IntPtr.Zero || window == _hiddenWindow || !IsWindowVisible(window) || IsIconic(window)
+            || IsZoomed(window) || !CanMove(window)) return;
+        RememberSize(window);
+        Place(window);
+    }
+
     /// <summary>
     /// Si una ejecución anterior terminó de golpe, o WhatsApp se ha abierto fuera de pantalla,
     /// lo devuelve a la vista sin darle el foco.
@@ -66,7 +78,7 @@ internal sealed class WhatsAppPanel : IDisposable
         // Minimizada está en (-32000, -32000), pero no está perdida.
         // Cerrada en la bandeja también se recupera: si no, WhatsApp la reabriría donde quedó.
         if (window == IntPtr.Zero || window == _hiddenWindow || IsIconic(window)) return;
-        if (PanelGeometry.IsReachable(GetRect(window), GetMonitors(workArea: true)))
+        if (PanelGeometry.IsReachable(GetRect(window), GetWorkAreas()))
         {
             if (_state.Hidden) Update(_state with { Hidden = false });
             return;
@@ -91,31 +103,39 @@ internal sealed class WhatsAppPanel : IDisposable
         if (focus != IntPtr.Zero && focus != window) _previousFocus = focus;
         if (IsIconic(window) || IsZoomed(window)) ShowWindow(window, SW_RESTORE);
 
-        var rect = GetRect(window);
-        var margins = GetInvisibleMargins(window, rect);
         if (!_managed)
         {
             _managed = true;
-            if (PanelGeometry.IsReachable(rect, GetMonitors(workArea: true))) _state = _state with { Original = rect };
+            var rect = GetRect(window);
+            if (PanelGeometry.IsReachable(rect, GetWorkAreas())) _state = _state with { Original = rect };
+            // Primera vez sin tamaño guardado: vale el que tenga la ventana.
+            if (_state.Width is null) RememberSize(window);
         }
 
-        var tab = _getTab();
-        var (workArea, dpi) = GetPrimaryMonitor();
-        var scale = dpi / 96.0;
-        // Sin tamaño guardado se respeta el actual de la ventana.
-        var width = _state.Width is { } w ? (int)Math.Round(w * scale) : rect.Width - margins.Left - margins.Right;
-        var height = _state.Height is { } h ? (int)Math.Round(h * scale) : rect.Height - margins.Top - margins.Bottom;
-        var visible = PanelGeometry.Beside(tab, workArea, width, height);
-        var target = new PixelRect(visible.Left - margins.Left, visible.Top - margins.Top,
-            visible.Right + margins.Right, visible.Bottom + margins.Bottom);
-
-        // Dos veces: al entrar en un monitor con otra escala, Windows cambia el tamaño tras la primera.
-        Move(window, target, 0);
-        if (GetRect(window) != target) Move(window, target, 0);
+        Place(window);
         _hiddenWindow = IntPtr.Zero;
         Update(_state with { Hidden = false });
         if (!SetForegroundWindow(window)) Log.Write("Windows no ha permitido dar el foco a WhatsApp");
         Log.Write("WhatsApp mostrado");
+    }
+
+    /// <summary>Coloca la ventana junto a la pestaña, sin cambiar el foco.</summary>
+    private void Place(IntPtr window)
+    {
+        var rect = GetRect(window);
+        var margins = GetInvisibleMargins(window, rect);
+        var tab = _getTab();
+        var scale = tab.Monitor.Scale;
+        var width = _state.Width is { } w ? (int)Math.Round(w * scale) : rect.Width - margins.Left - margins.Right;
+        var height = _state.Height is { } h ? (int)Math.Round(h * scale) : rect.Height - margins.Top - margins.Bottom;
+        var visible = PanelGeometry.Beside(tab, width, height);
+        var target = new PixelRect(visible.Left - margins.Left, visible.Top - margins.Top,
+            visible.Right + margins.Right, visible.Bottom + margins.Bottom);
+
+        // Dos veces: al entrar en un monitor con otra escala, Windows cambia el tamaño tras la primera.
+        Move(window, target, SWP_NOACTIVATE);
+        if (GetRect(window) != target) Move(window, target, SWP_NOACTIVATE);
+        _placed = GetRect(window);
     }
 
     private void Hide(IntPtr window, bool returnFocus)
@@ -137,7 +157,7 @@ internal sealed class WhatsAppPanel : IDisposable
 
     private static void MoveOffScreen(IntPtr window)
     {
-        var left = PanelGeometry.HiddenLeft(GetMonitors(workArea: false));
+        var left = PanelGeometry.HiddenLeft(MonitorArea.GetAll().Select(m => m.Bounds));
         SetWindowPos(window, IntPtr.Zero, left, GetRect(window).Top, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
     }
 
@@ -145,12 +165,12 @@ internal sealed class WhatsAppPanel : IDisposable
     {
         if (!CanMove(window)) return;
         var rect = GetRect(window);
-        var monitors = GetMonitors(workArea: true);
+        var monitors = GetWorkAreas();
         var original = _state.Original is { } o
             ? PixelRect.FromSize(o.Left, o.Top, rect.Width, rect.Height)
-            : PanelGeometry.MoveInside(rect, GetPrimaryMonitor().WorkArea);
+            : PanelGeometry.MoveInside(rect, GetPrimaryWorkArea());
         // El monitor en el que estaba puede haberse desconectado.
-        if (!PanelGeometry.IsReachable(original, monitors)) original = PanelGeometry.MoveInside(original, GetPrimaryMonitor().WorkArea);
+        if (!PanelGeometry.IsReachable(original, monitors)) original = PanelGeometry.MoveInside(original, GetPrimaryWorkArea());
         Move(window, original, SWP_NOACTIVATE | SWP_NOZORDER);
         _hiddenWindow = IntPtr.Zero;
         Update(_state with { Hidden = false });
@@ -166,7 +186,7 @@ internal sealed class WhatsAppPanel : IDisposable
         if (window != IntPtr.Zero && focus == window)
         {
             // Activado desde la barra de tareas, Alt+Tab o una notificación.
-            if (!IsIconic(window) && !PanelGeometry.IsReachable(GetRect(window), GetMonitors(workArea: true))) Show(window);
+            if (!IsIconic(window) && !PanelGeometry.IsReachable(GetRect(window), GetWorkAreas())) Show(window);
             return;
         }
 
@@ -230,6 +250,8 @@ internal sealed class WhatsAppPanel : IDisposable
     private void RememberSize(IntPtr window)
     {
         var rect = GetRect(window);
+        // Si el usuario no lo ha cambiado, puede estar reducido por falta de sitio: no es su preferencia.
+        if (rect.Width == _placed.Width && rect.Height == _placed.Height) return;
         var margins = GetInvisibleMargins(window, rect);
         var scale = GetDpiForWindow(window) / 96.0;
         if (scale <= 0) return;
@@ -260,7 +282,7 @@ internal sealed class WhatsAppPanel : IDisposable
     private static PixelRect GetRect(IntPtr window)
     {
         GetWindowRect(window, out var rect);
-        return ToPixelRect(rect);
+        return PixelRect.From(rect);
     }
 
     /// <summary>Windows añade a la ventana un borde transparente; sin descontarlo quedaría un hueco.</summary>
@@ -270,27 +292,9 @@ internal sealed class WhatsAppPanel : IDisposable
         return new PixelRect(frame.Left - rect.Left, frame.Top - rect.Top, rect.Right - frame.Right, rect.Bottom - frame.Bottom);
     }
 
-    private static List<PixelRect> GetMonitors(bool workArea)
-    {
-        var result = new List<PixelRect>();
-        EnumDisplayMonitors(IntPtr.Zero, IntPtr.Zero, (monitor, _, _, _) =>
-        {
-            var info = new MONITORINFO { Size = Marshal.SizeOf<MONITORINFO>() };
-            if (GetMonitorInfo(monitor, ref info)) result.Add(ToPixelRect(workArea ? info.WorkArea : info.Monitor));
-            return true;
-        }, IntPtr.Zero);
-        return result;
-    }
+    private static List<PixelRect> GetWorkAreas() => MonitorArea.GetAll().ConvertAll(m => m.WorkArea);
 
-    private static (PixelRect WorkArea, uint Dpi) GetPrimaryMonitor()
-    {
-        var monitor = MonitorFromPoint(default, MONITOR_DEFAULTTOPRIMARY);
-        var info = new MONITORINFO { Size = Marshal.SizeOf<MONITORINFO>() };
-        GetMonitorInfo(monitor, ref info);
-        return (ToPixelRect(info.WorkArea), GetDpiForMonitor(monitor, 0, out var dpi, out _) == 0 ? dpi : 96);
-    }
-
-    private static PixelRect ToPixelRect(RECT rect) => new(rect.Left, rect.Top, rect.Right, rect.Bottom);
+    private static PixelRect GetPrimaryWorkArea() => MonitorArea.GetAll().First(m => m.IsPrimary).WorkArea;
 
     public void Dispose()
     {

@@ -1,6 +1,6 @@
 # Informe de tarea — WHATSTAB-FASE-2
 
-**Estado:** pendiente de autorización del commit. **Fase:** handoff.
+**Estado:** done. **Fase:** closed.
 
 ## Punto de partida (19-12-2026)
 
@@ -61,6 +61,6 @@ con WhatsApp oculto y más de 30 minutos oculto.
 
 ## Cierre
 
-CL-TEMP y CL-GENERATED: `done`. CL-WORKITEM: `not_applicable`. CL-COMMIT: `pending`.
+CL-TEMP y CL-GENERATED: `done`. CL-WORKITEM: `not_applicable`. CL-COMMIT: `done` (23060e4, AP-03).
 
-**Aceptación del usuario:** no revisada.
+**Aceptación del usuario:** aceptada el 19-12-2026, al pedir el plan de la Fase 3.

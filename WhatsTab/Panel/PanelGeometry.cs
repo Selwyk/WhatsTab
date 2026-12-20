@@ -1,3 +1,5 @@
+using WhatsTab.Placement;
+
 namespace WhatsTab.Panel;
 
 /// <summary>Cálculos de posición, sin llamadas a Windows para poder probarlos.</summary>
@@ -7,13 +9,32 @@ internal static class PanelGeometry
     private const int MinVisibleWidth = 100, MinVisibleHeight = 40;
     private const int HiddenGap = 200;
 
-    /// <summary>Rectángulo pegado a la izquierda de la pestaña y centrado con ella, sin salirse del área.</summary>
-    public static PixelRect Beside(PixelRect tab, PixelRect workArea, int width, int height)
+    /// <summary>Rectángulo pegado a la pestaña y centrado con ella, dentro del área de trabajo de su monitor.</summary>
+    public static PixelRect Beside(TabPlacement placement, int width, int height)
     {
-        width = Math.Min(width, tab.Left - workArea.Left);
-        height = Math.Min(height, workArea.Height);
-        var top = Math.Clamp(tab.Top + (tab.Height - height) / 2, workArea.Top, workArea.Bottom - height);
-        return PixelRect.FromSize(tab.Left - width, top, width, height);
+        var tab = placement.Bounds;
+        var workArea = placement.Monitor.WorkArea;
+        // Espacio que deja libre la pestaña.
+        var free = placement.Edge switch
+        {
+            TabEdge.Left => workArea with { Left = tab.Right },
+            TabEdge.Right => workArea with { Right = tab.Left },
+            TabEdge.Top => workArea with { Top = tab.Bottom },
+            _ => workArea with { Bottom = tab.Top },
+        };
+        var left = placement.Edge switch
+        {
+            TabEdge.Left => free.Left,
+            TabEdge.Right => free.Right - width,
+            _ => tab.Left + (tab.Width - width) / 2,
+        };
+        var top = placement.Edge switch
+        {
+            TabEdge.Top => free.Top,
+            TabEdge.Bottom => free.Bottom - height,
+            _ => tab.Top + (tab.Height - height) / 2,
+        };
+        return MoveInside(PixelRect.FromSize(left, top, width, height), free);
     }
 
     /// <summary>Desplaza el rectángulo lo mínimo para que quepa en el área; lo reduce si es mayor.</summary>

@@ -1,4 +1,5 @@
 using WhatsTab.Panel;
+using WhatsTab.Placement;
 
 namespace WhatsTab.Tests;
 
@@ -7,12 +8,8 @@ public class PanelGeometryTests
     private static readonly PixelRect Primary = new(0, 0, 2560, 1350);
     private static readonly PixelRect Second = new(2560, 0, 5120, 1380);
 
-    // Pestaña de 40x120 a 96 ppp, en el borde derecho del área de trabajo.
-    private static PixelRect Tab(PixelRect area, double scale)
-    {
-        int width = (int)(40 * scale), height = (int)(120 * scale);
-        return PixelRect.FromSize(area.Right - width, area.Top + (area.Height - height) / 2, width, height);
-    }
+    private static TabPlacement Tab(PixelRect area, TabEdge edge, double scale, double offset = 0.5) =>
+        TabGeometry.Place(new TabPosition(edge, "m", offset), [new MonitorArea("m", area, area, scale, true)]);
 
     [Theory]
     [InlineData(1.0)]
@@ -20,12 +17,27 @@ public class PanelGeometryTests
     [InlineData(1.5)]
     public void Beside_TouchesTabAndStaysInWorkArea(double scale)
     {
-        foreach (var area in new[] { Primary, Second, new PixelRect(-1920, -200, 0, 840) })
+        int width = (int)(900 * scale), height = (int)(700 * scale);
+        foreach (var area in new[] { Primary, Second, new PixelRect(-1920, -200, 0, 1000) })
+        foreach (var edge in Enum.GetValues<TabEdge>())
+        foreach (var offset in new[] { 0, 0.5, 1 })
         {
-            var tab = Tab(area, scale);
-            var rect = PanelGeometry.Beside(tab, area, (int)(900 * scale), (int)(700 * scale));
-            Assert.Equal(tab.Left, rect.Right);
-            Assert.Equal((int)(900 * scale), rect.Width);
+            var tab = Tab(area, edge, scale, offset);
+            var rect = PanelGeometry.Beside(tab, width, height);
+            Assert.Equal(edge switch
+            {
+                TabEdge.Left => tab.Bounds.Right,
+                TabEdge.Right => tab.Bounds.Left,
+                TabEdge.Top => tab.Bounds.Bottom,
+                _ => tab.Bounds.Top,
+            }, edge switch
+            {
+                TabEdge.Left => rect.Left,
+                TabEdge.Right => rect.Right,
+                TabEdge.Top => rect.Top,
+                _ => rect.Bottom,
+            });
+            Assert.Equal((width, height), (rect.Width, rect.Height));
             Assert.Equal(rect, PanelGeometry.MoveInside(rect, area));
         }
     }
@@ -33,8 +45,8 @@ public class PanelGeometryTests
     [Fact]
     public void Beside_ShrinksWindowsLargerThanTheMonitor()
     {
-        var tab = Tab(Primary, 1);
-        Assert.Equal(new PixelRect(0, 0, tab.Left, 1350), PanelGeometry.Beside(tab, Primary, 5000, 5000));
+        Assert.Equal(new PixelRect(0, 0, 2520, 1350), PanelGeometry.Beside(Tab(Primary, TabEdge.Right, 1), 5000, 5000));
+        Assert.Equal(new PixelRect(0, 40, 2560, 1350), PanelGeometry.Beside(Tab(Primary, TabEdge.Top, 1), 5000, 5000));
     }
 
     [Fact]
