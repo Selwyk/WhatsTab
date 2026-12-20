@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "task_id": "WHATSTAB-FASE-3",
-  "updated_at": "2026-12-20T21:00:21+01:00",
+  "updated_at": "2026-12-20T21:04:13+01:00",
   "stage": "closed",
   "status": "done",
   "user_acceptance": "accepted",
@@ -196,6 +196,14 @@
       "environment": "Local, sin push",
       "granted_at": "2026-12-20T20:59:32+01:00",
       "reference": "Mensaje del usuario del 20-12-2026: «Haz el commit»"
+    },
+    {
+      "id": "AP-03",
+      "action": "Publicar la versión 1.0: unir con LICENSE de main, push de main y etiqueta v1.0, release con zip",
+      "target": "github.com/Selwyk/WhatsTab (público)",
+      "environment": "GitHub",
+      "granted_at": "2026-12-20T21:04:13+01:00",
+      "reference": "Mensaje del usuario del 20-12-2026: «Haz push a remoto con una etiqueta de versión 1.0, que se compile el ejecutable»; opciones elegidas: unir con LICENSE y release con zip"
     }
   ],
   "temporary_files": [],
@@ -217,7 +225,7 @@
     {
       "id": "CL-COMMIT",
       "result": "done",
-      "evidence": "Commit 56cc27f",
+      "evidence": "Commit 04a18d1",
       "approval_id": "AP-02",
       "notes": ""
     },

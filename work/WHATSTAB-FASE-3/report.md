@@ -40,4 +40,4 @@
 
 **Aceptación del usuario:** aceptada el 20-12-2026 («Las pruebas han ido bien»).
 
-**Cierre:** temporales borrados; sin Work Item; commit 56cc27f.
+**Cierre:** temporales borrados; sin Work Item; commit 04a18d1.
