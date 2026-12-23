@@ -53,9 +53,29 @@ internal sealed class WhatsAppPanel : IDisposable
             Launch();
             return;
         }
-        // La pestaña no toma el foco, así que WhatsApp lo conserva si estaba a la vista.
-        if (_managed && _hiddenWindow != window && !IsIconic(window) && GetForegroundWindow() == window) Hide(window, returnFocus: true);
+        if (_managed && _hiddenWindow != window && !IsIconic(window) && IsInView(window)) Hide(window);
         else Show(window);
+    }
+
+    /// <summary>
+    /// Indica si el usuario está viendo WhatsApp. Si otra ventana lo tapa, el clic debe traerlo delante:
+    /// ocultar algo que no se ve parecería un fallo.
+    /// </summary>
+    private static bool IsInView(IntPtr window)
+    {
+        // La pestaña no toma el foco, así que WhatsApp lo conserva si lo tenía.
+        var focus = GetForegroundWindow();
+        if (focus == window) return true;
+        // Con un diálogo suyo abierto no se oculta: quedaría suelto.
+        GetWindowThreadProcessId(focus, out var focusProcess);
+        if (focus != IntPtr.Zero && BelongsTo(focus, focusProcess, window)) return false;
+
+        var rect = GetRect(window);
+        return new[] { (0.5, 0.5), (0.2, 0.2), (0.8, 0.2), (0.2, 0.8), (0.8, 0.8) }.All(point =>
+        {
+            var position = new POINT { X = rect.Left + (int)(rect.Width * point.Item1), Y = rect.Top + (int)(rect.Height * point.Item2) };
+            return GetAncestor(WindowFromPoint(position), GA_ROOT) == window;
+        });
     }
 
     /// <summary>La pestaña ha cambiado de sitio: si WhatsApp está a la vista, la acompaña.</summary>
@@ -138,9 +158,10 @@ internal sealed class WhatsAppPanel : IDisposable
         _placed = GetRect(window);
     }
 
-    private void Hide(IntPtr window, bool returnFocus)
+    private void Hide(IntPtr window)
     {
         if (!CanMove(window)) return;
+        var hadFocus = GetForegroundWindow() == window;
         if (IsZoomed(window)) ShowWindow(window, SW_SHOWNOACTIVATE);
         else RememberSize(window);
 
@@ -152,7 +173,7 @@ internal sealed class WhatsAppPanel : IDisposable
         Log.Write("WhatsApp ocultado");
 
         // Sin esto, lo que se teclee seguiría llegando a una ventana que no se ve.
-        if (returnFocus) SetForegroundWindow(IsWindowVisible(_previousFocus) && !IsIconic(_previousFocus) ? _previousFocus : GetShellWindow());
+        if (hadFocus) SetForegroundWindow(IsWindowVisible(_previousFocus) && !IsIconic(_previousFocus) ? _previousFocus : GetShellWindow());
     }
 
     private static void MoveOffScreen(IntPtr window)
@@ -195,10 +216,6 @@ internal sealed class WhatsAppPanel : IDisposable
         if (window != IntPtr.Zero && BelongsTo(focus, focusProcess, window)) return;
 
         _previousFocus = focus;
-        if (_managed && window != IntPtr.Zero && _hiddenWindow != window && IsWindowVisible(window) && !IsIconic(window))
-        {
-            Hide(window, returnFocus: false);
-        }
     }
 
     /// <summary>Diálogos y ventanas de WhatsApp. El selector de archivos es de otro proceso, pero depende de su ventana.</summary>

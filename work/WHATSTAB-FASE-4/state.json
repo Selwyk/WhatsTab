@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.1",
+  "task_id": "WHATSTAB-FASE-4",
+  "updated_at": "2026-12-23T18:37:43+01:00",
+  "stage": "planning",
+  "status": "cancelled",
+  "user_acceptance": "unreviewed",
+  "delivery_plan": {
+    "path": "plan.yaml",
+    "plan_revision": 1,
+    "active_stage_id": null,
+    "stages": [
+      {
+        "id": "ST-01",
+        "status": "pending",
+        "started_at": null,
+        "completed_at": null,
+        "evidence": [],
+        "notes": ""
+      },
+      {
+        "id": "ST-02",
+        "status": "pending",
+        "started_at": null,
+        "completed_at": null,
+        "evidence": [],
+        "notes": ""
+      },
+      {
+        "id": "ST-03",
+        "status": "pending",
+        "started_at": null,
+        "completed_at": null,
+        "evidence": [],
+        "notes": ""
+      },
+      {
+        "id": "ST-04",
+        "status": "pending",
+        "started_at": null,
+        "completed_at": null,
+        "evidence": [],
+        "notes": ""
+      }
+    ]
+  },
+  "criterion_results": [
+    {
+      "id": "AC-01",
+      "result": "not_run",
+      "evidence": null,
+      "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-02",
+      "result": "not_run",
+      "evidence": null,
+      "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-03",
+      "result": "not_run",
+      "evidence": null,
+      "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-04",
+      "result": "not_run",
+      "evidence": null,
+      "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-05",
+      "result": "not_run",
+      "evidence": null,
+      "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-06",
+      "result": "not_run",
+      "evidence": null,
+      "notes": "Pendiente de iniciar"
+    },
+    {
+      "id": "AC-07",
+      "result": "not_run",
+      "evidence": null,
+      "notes": "Pendiente de iniciar"
+    }
+  ],
+  "tests": [],
+  "blockers": [],
+  "pending_approval": null,
+  "modified_files": [
+    "work/WHATSTAB-FASE-4/task.yaml",
+    "work/WHATSTAB-FASE-4/plan.yaml",
+    "work/WHATSTAB-FASE-4/state.json",
+    "work/WHATSTAB-FASE-4/report.md"
+  ],
+  "approvals": [
+    {
+      "id": "AP-01",
+      "action": "Commit, etiqueta v1.1 y push de la versión 1.1",
+      "target": "Rama main de Selwyk/WhatsTab",
+      "environment": "Repositorio local y GitHub",
+      "granted_at": "2026-12-23T18:37:43+01:00",
+      "reference": "Mensaje del usuario del 23-12-2026: «haz commit y push con nueva versión, haremos etiqueta»"
+    }
+  ],
+  "temporary_files": [],
+  "closeout": [
+    {
+      "id": "CL-TEMP",
+      "result": "pending",
+      "evidence": null,
+      "approval_id": null,
+      "notes": ""
+    },
+    {
+      "id": "CL-GENERATED",
+      "result": "pending",
+      "evidence": null,
+      "approval_id": null,
+      "notes": ""
+    },
+    {
+      "id": "CL-COMMIT",
+      "result": "pending",
+      "evidence": null,
+      "approval_id": null,
+      "notes": ""
+    },
+    {
+      "id": "CL-WORKITEM",
+      "result": "pending",
+      "evidence": null,
+      "approval_id": null,
+      "notes": ""
+    }
+  ],
+  "report_path": "report.md",
+  "next_action": "Ninguna: el usuario ha cancelado la fase",
+  "extensions": {}
+}

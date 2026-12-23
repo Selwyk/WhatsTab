@@ -29,7 +29,7 @@ internal sealed class ForegroundWatcher : IDisposable
         };
         _hook = NativeMethods.SetWinEventHook(NativeMethods.EVENT_SYSTEM_FOREGROUND, NativeMethods.EVENT_SYSTEM_FOREGROUND,
             IntPtr.Zero, _callback, 0, 0, NativeMethods.WINEVENT_OUTOFCONTEXT);
-        if (_hook == IntPtr.Zero) Log.Write("No se puede seguir el foco: WhatsApp no se ocultará solo");
+        if (_hook == IntPtr.Zero) Log.Write("No se puede seguir el foco: WhatsApp no se colocará junto a la pestaña al abrirlo desde Windows");
     }
 
     public void Dispose()

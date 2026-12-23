@@ -1,0 +1,36 @@
+schema_version: "1.1"
+task_id: "WHATSTAB-FASE-4"
+plan_revision: 1
+summary: "Propuesta pendiente de aprobación: primero comprobar que WhatsApp se puede mover con fluidez; después el deslizamiento, su robustez y la opción en Configuración."
+stages:
+  - id: "ST-01"
+    title: "Prueba de viabilidad"
+    value: "Decide con datos si el deslizamiento es fluido antes de invertir en él."
+    deliverables:
+      - "Prototipo que mueve WhatsApp a lo largo de un recorrido y mide pasos por segundo y coste de cada movimiento"
+      - "Resultado en el informe y decisión: seguir, acortar el recorrido o abandonar"
+    acceptance_criteria: ["AC-06"]
+    depends_on: []
+  - id: "ST-02"
+    title: "Deslizamiento al mostrar y ocultar"
+    value: "WhatsApp entra y sale desde la pestaña en los cuatro bordes."
+    deliverables:
+      - "Cálculo del recorrido y de la curva de aceleración, con pruebas unitarias"
+      - "Animación integrada en mostrar y ocultar"
+    acceptance_criteria: ["AC-01", "AC-02", "AC-04"]
+    depends_on: ["ST-01"]
+  - id: "ST-03"
+    title: "Interrupciones"
+    value: "La animación nunca deja WhatsApp a medio camino ni rompe lo que ya funcionaba."
+    deliverables:
+      - "Cancelación o inversión de la animación ante clics, cambios de foco, arrastres, cierre de WhatsApp y salida"
+    acceptance_criteria: ["AC-03"]
+    depends_on: ["ST-02"]
+  - id: "ST-04"
+    title: "Opción y documentación"
+    value: "El usuario decide si quiere animación."
+    deliverables:
+      - "Casilla en Configuración, que respeta los efectos de animación de Windows"
+      - "README actualizado y mediciones de CPU y memoria"
+    acceptance_criteria: ["AC-05", "AC-07"]
+    depends_on: ["ST-02"]

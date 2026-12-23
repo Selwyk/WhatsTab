@@ -16,7 +16,7 @@ internal static class NativeMethods
     public const uint MONITORINFOF_PRIMARY = 1;
     public const uint EDD_GET_DEVICE_INTERFACE_NAME = 1;
     public const int DWMWA_EXTENDED_FRAME_BOUNDS = 9;
-    public const uint GA_ROOTOWNER = 3;
+    public const uint GA_ROOT = 2, GA_ROOTOWNER = 3;
     public const uint EVENT_SYSTEM_FOREGROUND = 0x0003;
     public const uint WINEVENT_OUTOFCONTEXT = 0; // El aviso llega a nuestro proceso; no se inyecta nada.
     public const uint NIM_ADD = 0, NIM_MODIFY = 1, NIM_DELETE = 2, NIM_SETVERSION = 4;
@@ -95,6 +95,9 @@ internal static class NativeMethods
     [DllImport("user32.dll", EntryPoint = "EnumDisplayDevicesW", CharSet = CharSet.Unicode)]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static extern bool EnumDisplayDevices(string device, uint index, ref DISPLAY_DEVICE display, uint flags);
+
+    [DllImport("user32.dll")]
+    public static extern IntPtr WindowFromPoint(POINT point);
 
     [DllImport("user32.dll")]
     private static extern uint GetMessagePos();

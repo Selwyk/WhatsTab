@@ -38,9 +38,9 @@ La primera vez, la pestaña aparece en el borde derecho del monitor principal.
 
 | Acción | Resultado |
 | --- | --- |
-| Clic | Muestra WhatsApp junto a la pestaña, o lo oculta si lo estás usando. Si está cerrado, lo abre |
+| Clic | Muestra WhatsApp junto a la pestaña, o lo oculta si ya está a la vista. Si otra ventana lo tapa, lo trae delante; si está cerrado, lo abre |
 | Arrastrar | Lleva la pestaña a cualquier borde de cualquier monitor; WhatsTab recuerda el sitio |
-| Cambiar a otra aplicación | Oculta WhatsApp, si ya has usado la pestaña |
+| Cambiar a otra aplicación | WhatsApp se queda donde está |
 | Abrir WhatsApp desde la barra de tareas, Alt+Tab o una notificación | Lo muestra junto a la pestaña |
 | Botón derecho en la pestaña, o clic en el icono de la bandeja | Abre el menú: Configuración, Iniciar con Windows y Salir |
 | Salir | Cierra WhatsTab y deja WhatsApp a la vista |

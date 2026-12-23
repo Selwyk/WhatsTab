@@ -3,7 +3,7 @@
 Aplicación de escritorio para Windows 11 que muestra una pequeña pestaña pegada a un
 borde de la pantalla con el número de chats sin leer de WhatsApp Desktop. Al pulsar
 la pestaña, la ventana de WhatsApp aparece junto a ella (efecto panel deslizante);
-al perder el foco, se vuelve a ocultar.
+al volver a pulsarla, se oculta.
 
 ## Restricción principal (innegociable)
 
@@ -64,8 +64,8 @@ WhatsApp debe seguir funcionando exactamente igual sin WhatsTab.
 ### Ventana de WhatsApp
 - Clic en la pestaña: si WhatsApp no está abierto, lanzarlo; si lo está, colocar su
   ventana pegada a la pestaña (respetando el área de trabajo del monitor), mostrarla
-  y darle el foco, con animación de deslizamiento opcional.
-- Al perder WhatsApp el foco o al volver a pulsar la pestaña: ocultarla moviéndola fuera
+  y darle el foco, sin animación.
+- Al volver a pulsar la pestaña (no al perder WhatsApp el foco): ocultarla moviéndola fuera
   de pantalla. No minimizarla: el árbol UIA se congela y el contador deja de actualizarse.
 - Recordar el tamaño preferido de la ventana de WhatsApp.
 - Detectar si el usuario cierra WhatsApp y reflejarlo en la pestaña.

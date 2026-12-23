@@ -1,0 +1,52 @@
+schema_version: "1.1"
+id: "WHATSTAB-FASE-4"
+title: "Fase 4: animación de deslizamiento"
+type: "feature"
+profile: "general"
+autonomy: "balanced"
+risk: "medium"
+origin:
+  kind: "manual"
+  work_item: null
+  repository: null
+objective: "Que WhatsApp entre y salga deslizándose desde la pestaña, sin perder fiabilidad ni fluidez, y que se pueda desactivar."
+scope:
+  in:
+    - "Deslizamiento al mostrar y al ocultar, en los cuatro bordes"
+    - "Comportamiento coherente si algo interrumpe la animación"
+    - "Opción para activarla o desactivarla, respetando el ajuste de animaciones de Windows"
+  out:
+    - "Fundidos o efectos que cambien el estilo, la región o la transparencia de la ventana de WhatsApp"
+    - "Animar la pestaña"
+    - "Nombres de los chats en el tooltip"
+invariants:
+  - "WhatsApp no se modifica; no se usa SetParent ni se minimiza"
+  - "Solo se mueve la ventana de WhatsApp: no se cambia su tamaño, estilo, región ni transparencia durante la animación"
+  - "Con la animación desactivada, el comportamiento es el de la Fase 3"
+  - "Sin paquetes NuGet nuevos"
+acceptance_criteria:
+  - id: "AC-01"
+    description: "Al mostrar, WhatsApp se desliza desde el lado de la pestaña hasta su sitio en los cuatro bordes, en unos 200 ms, y acaba en la misma posición que sin animación"
+    verification: "runtime"
+  - id: "AC-02"
+    description: "Al ocultar, WhatsApp se desliza hacia la pestaña antes de salir de la pantalla, y el foco vuelve a la ventana anterior como en la Fase 3"
+    verification: "runtime"
+  - id: "AC-03"
+    description: "Un clic, un cambio de aplicación, un arrastre de la pestaña, cerrar WhatsApp o salir de WhatsTab durante la animación dejan WhatsApp en un estado coherente, nunca a medio camino"
+    verification: "runtime"
+  - id: "AC-04"
+    description: "Con dos monitores y escalas del 100 % y el 150 %, WhatsApp no cambia de tamaño ni de escala durante la animación"
+    verification: "runtime"
+  - id: "AC-05"
+    description: "La animación se puede desactivar en Configuración, y no se usa si Windows tiene desactivados los efectos de animación"
+    verification: "runtime"
+  - id: "AC-06"
+    description: "El usuario considera la animación fluida en su equipo"
+    verification: "manual"
+  - id: "AC-07"
+    description: "dotnet build sin warnings nuevos, pruebas superadas, README actualizado, CPU en reposo sin cambios y memoria privada por debajo de 80 MB"
+    verification: "automated"
+references:
+  - "CLAUDE.md"
+  - "work/WHATSTAB-FASE-3/"
+notes: "Propuesta pendiente de aprobación. Las pruebas en pantalla mueven el ratón: se avisa al usuario antes de cada una."
